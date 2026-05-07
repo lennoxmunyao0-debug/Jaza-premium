@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAZA PREMIUM — Fuel. Anywhere. Anytime.</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8500A;
+    --orange-light: #FF6B2B;
+    --black: #0F0F0F;
+    --dark: #1A1A1A;
+    --card-bg: #1E1E1E;
+    --green: #1B5E20;
+    --green-bright: #22C55E;
+    --white: #F8F8F8;
+    --gray: #888;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 6%;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all .3s;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--orange);
+    border-radius: 50% 50% 50% 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-logo .brand { line-height: 1; }
+  .nav-logo .brand span:first-child {
+    display: block; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px;
+  }
+  .nav-logo .brand span:last-child {
+    display: block; font-size: .6rem; color: var(--orange); letter-spacing: 4px; font-weight: 600;
+  }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--white); font-size: .85rem;
+    font-weight: 500; opacity: .75; transition: opacity .2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  .btn-primary {
+    background: var(--orange); color: #fff; border: none; cursor: pointer;
+    padding: 11px 24px; border-radius: 8px; font-family: 'Poppins', sans-serif;
+    font-weight: 600; font-size: .85rem; letter-spacing: .5px;
+    transition: all .25s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(232,80,10,.4); }
+
+  .btn-outline {
+    background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,.3);
+    cursor: pointer; padding: 11px 24px; border-radius: 8px;
+    font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .85rem;
+    transition: all .25s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.06); }
+
+  /* ─── HERO ────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(135deg, rgba(15,15,15,.96) 0%, rgba(15,15,15,.7) 55%, rgba(232,80,10,.08) 100%),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 6% 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; bottom: -80px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,80,10,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    color: var(--orange); font-size: .75rem; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px;
+    opacity: 0; animation: fadeUp .6s .2s forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    max-width: 720px;
+    opacity: 0; animation: fadeUp .6s .4s forwards;
+  }
+  .hero h1 em { color: var(--orange); font-style: normal; }
+
+  .hero p {
+    margin-top: 22px; max-width: 480px;
+    color: rgba(248,248,248,.65); font-size: 1rem; line-height: 1.7;
+    opacity: 0; animation: fadeUp .6s .6s forwards;
+  }
+
+  .hero-ctas {
+    margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .6s .8s forwards;
+  }
+
+  /* Search bar */
+  .search-bar {
+    background: rgba(30,30,30,.95);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 32px;
+    margin-top: 56px; max-width: 860px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 20px; align-items: end;
+    backdrop-filter: blur(20px);
+    opacity: 0; animation: fadeUp .6s 1s forwards;
+  }
+
+  .field label {
+    display: block; font-size: .7rem; font-weight: 600;
+    color: var(--gray); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;
+  }
+
+  .field-input {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; cursor: pointer;
+    transition: border-color .2s;
+  }
+  .field-input:hover { border-color: rgba(232,80,10,.4); }
+  .field-input span { font-size: .88rem; color: rgba(248,248,248,.8); flex: 1; }
+  .field-input svg { width: 16px; height: 16px; color: var(--gray); }
+
+  /* ─── FEATURES STRIP ──────────────────────────────────── */
+  .features-strip {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 6%;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+
+  .feature-item { display: flex; align-items: flex-start; gap: 16px; }
+  .feature-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: rgba(232,80,10,.12); display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  }
+  .feature-icon svg { width: 22px; height: 22px; color: var(--orange); }
+  .feature-item h4 { font-size: .9rem; font-weight: 700; margin-bottom: 4px; }
+  .feature-item p { font-size: .78rem; color: var(--gray); line-height: 1.5; }
+
+  /* ─── STATIONS SECTION ────────────────────────────────── */
+  section { padding: 90px 6%; }
+
+  .section-tag {
+    color: var(--orange); font-size: .72rem; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.2;
+  }
+  .section-subtitle { color: var(--gray); font-size: .9rem; margin-top: 12px; max-width: 500px; line-height: 1.7; }
+
+  .section-header-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 48px; flex-wrap: wrap; gap: 20px;
+  }
+
+  .view-all-link {
+    color: var(--orange); text-decoration: none; font-size: .82rem;
+    font-weight: 600; display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .view-all-link:hover { text-decoration: underline; }
+
+  .stations-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+
+  .station-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px; padding: 24px;
+    transition: all .3s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .station-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .station-card:hover { border-color: rgba(232,80,10,.3); transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,.4); }
+  .station-card:hover::before { opacity: 1; }
+
+  .card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .station-logo {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1rem; flex-shrink: 0; overflow: hidden;
+  }
+  .station-logo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+
+  .card-info h3 { font-size: 1rem; font-weight: 700; }
+  .card-info p { font-size: .78rem; color: var(--gray); margin-top: 2px; }
+
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .7rem; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+    margin-top: 8px;
+  }
+  .status-badge .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .badge-available { background: rgba(34,197,94,.12); color: var(--green-bright); }
+  .badge-available .dot { background: var(--green-bright); }
+  .badge-low { background: rgba(251,146,60,.12); color: #FB923C; }
+  .badge-low .dot { background: #FB923C; }
+  .badge-closed { background: rgba(255,255,255,.06); color: var(--gray); }
+  .badge-closed .dot { background: var(--gray); }
+
+  .card-price {
+    display: flex; align-items: baseline; gap: 4px; margin: 16px 0 20px;
+  }
+  .card-price span:first-child { color: var(--orange); font-size: 1.3rem; font-weight: 800; }
+  .card-price span:last-child { color: var(--gray); font-size: .78rem; }
+
+  .card-distance {
+    position: absolute; top: 24px; right: 24px;
+    font-size: .75rem; color: var(--gray); font-weight: 600;
+  }
+
+  .card-actions { display: flex; gap: 10px; }
+  .btn-sm {
+    flex: 1; padding: 10px 12px; border-radius: 8px; font-family: 'Poppins', sans-serif;
+    font-size: .78rem; font-weight: 600; cursor: pointer; transition: all .2s;
+    border: 1.5px solid var(--border); background: transparent;
+    color: var(--white); text-align: center;
+  }
+  .btn-sm:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.05); }
+  .btn-sm.primary {
+    background: var(--orange); border-color: var(--orange); color: #fff;
+  }
+  .btn-sm.primary:hover { background: var(--orange-light); }
+
+  /* ─── HOW IT WORKS ────────────────────────────────────── */
+  #how-it-works { background: var(--dark); }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px;
+  }
+  .step { position: relative; }
+  .step-num {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: rgba(232,80,10,.12); border: 1px solid rgba(232,80,10,.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; font-weight: 900; color: var(--orange); margin-bottom: 20px;
+  }
+  .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+  .step p { font-size: .82rem; color: var(--gray); line-height: 1.65; }
+  .step-connector {
+    position: absolute; top: 26px; left: 52px; right: -32px; height: 1px;
+    background: linear-gradient(90deg, rgba(232,80,10,.3), transparent);
+  }
+  .step:last-child .step-connector { display: none; }
+
+  /* ─── STATS ───────────────────────────────────────────── */
+  .stats-band {
+    padding: 70px 6%;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+    background:
+      linear-gradient(135deg, rgba(232,80,10,.06) 0%, transparent 60%),
+      var(--black);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-num {
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+    background: linear-gradient(135deg, #FF6B2B, #E8500A);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: .82rem; color: var(--gray); margin-top: 6px; font-weight: 500; }
+
+  /* ─── APP DOWNLOAD ────────────────────────────────────── */
+  .app-section {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center; padding: 100px 6%;
+  }
+  .app-text .section-title { max-width: 440px; }
+  .app-features { margin-top: 36px; display: flex; flex-direction: column; gap: 18px; }
+  .app-feature {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 18px;
+  }
+  .app-feature svg { width: 20px; height: 20px; color: var(--orange); flex-shrink: 0; }
+  .app-feature span { font-size: .85rem; font-weight: 500; }
+  .app-ctas { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .store-btn {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 22px; cursor: pointer;
+    transition: all .25s; text-decoration: none; color: var(--white);
+  }
+  .store-btn:hover { border-color: var(--orange); background: rgba(232,80,10,.08); }
+  .store-btn svg { width: 22px; height: 22px; }
+  .store-btn .store-info { text-align: left; }
+  .store-btn .store-info small { display: block; font-size: .65rem; color: var(--gray); letter-spacing: .5px; }
+  .store-btn .store-info strong { display: block; font-size: .9rem; font-weight: 700; }
+
+  .phone-mockup {
+    position: relative; display: flex; justify-content: center;
+  }
+  .phone-frame {
+    width: 260px; background: var(--dark);
+    border: 2px solid rgba(255,255,255,.12); border-radius: 40px;
+    padding: 16px; box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.05);
+    position: relative; overflow: hidden;
+  }
+  .phone-frame::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(232,80,10,.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .phone-screen { background: #141414; border-radius: 26px; overflow: hidden; }
+  .phone-notch {
+    width: 90px; height: 24px; background: var(--dark);
+    border-radius: 0 0 14px 14px; margin: 0 auto;
+  }
+  .phone-content { padding: 16px; }
+  .phone-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .phone-header span { font-size: .65rem; color: var(--orange); font-weight: 700; letter-spacing: 2px; }
+  .phone-greeting { font-size: .8rem; font-weight: 700; margin-bottom: 14px; line-height: 1.3; }
+  .phone-field {
+    background: rgba(255,255,255,.05); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  .phone-field small { display: block; font-size: .55rem; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+  .phone-field span { font-size: .78rem; font-weight: 500; }
+  .phone-btn {
+    width: 100%; background: var(--orange); border-radius: 10px; padding: 10px;
+    text-align: center; font-size: .78rem; font-weight: 700; margin-bottom: 16px;
+    letter-spacing: .5px;
+  }
+  .phone-station-item {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.04); border-radius: 10px; padding: 10px;
+    margin-bottom: 8px;
+  }
+  .phone-station-logo {
+    width: 32px; height: 32px; background: #fff; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .6rem; font-weight: 900; color: #333; flex-shrink: 0;
+  }
+  .phone-station-info { flex: 1; }
+  .phone-station-info strong { display: block; font-size: .7rem; font-weight: 700; }
+  .phone-station-info small { font-size: .6rem; color: var(--gray); }
+  .phone-station-dist { font-size: .65rem; color: var(--gray); font-weight: 600; }
+
+  /* ─── FOOTER ──────────────────────────────────────────── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 64px 6% 32px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+  .footer-brand p { color: var(--gray); font-size: .82rem; line-height: 1.7; margin-top: 16px; max-width: 280px; }
+  .footer-col h4 { font-size: .82rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul a { text-decoration: none; color: rgba(248,248,248,.6); font-size: .83rem; transition: color .2s; }
+  .footer-col ul a:hover { color: var(--orange); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 28px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom p { font-size: .78rem; color: var(--gray); }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,.06); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray); transition: all .2s; text-decoration: none;
+  }
+  .social-link:hover { border-color: var(--orange); color: var(--orange); background: rgba(232,80,10,.08); }
+  .social-link svg { width: 15px; height: 15px; }
+
+  /* ─── ANIMATIONS ──────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 960px) {
+    .search-bar { grid-template-columns: 1fr 1fr; }
+    .stations-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .stats-band { grid-template-columns: 1fr 1fr; }
+    .features-strip { grid-template-columns: 1fr 1fr; }
+    .app-section { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .phone-mockup { display: none; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .search-bar { grid-template-columns: 1fr; }
+    .stations-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .stats-band { grid-template-columns: 1fr 1fr; }
+    .features-strip { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .step-connector { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─────────────────────────────────────────────── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">⛽</div>
+    <div class="brand">
+      <span>JAZA</span>
+      <span>PREMIUM</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#stations">Find Fuel</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#stations">For Stations</a></li>
+    <li><a href="#footer">About Us</a></li>
+  </ul>
+  <button class="btn-primary" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">
+    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+    Download App
+  </button>
+</nav>
+
+<!-- ─── HERO ────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-label">Welcome to JAZA PREMIUM</div>
+  <h1>Find Fuel <em>Fast.</em><br>Anywhere in Kenya.</h1>
+  <p>Locate nearby fuel stations, check real-time availability, compare prices, and book in seconds — all from your phone.</p>
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="document.getElementById('stations').scrollIntoView({behavior:'smooth'})">
+      Find Fuel Now
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <button class="btn-outline" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">
+      <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      How It Works
+    </button>
+  </div>
+
+  <div class="search-bar">
+    <div class="field">
+      <label>Your Location</label>
+      <div class="field-input">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span>Nairobi, Kenya</span>
+      </div>
+    </div>
+    <div class="field">
+      <label>Fuel Type</label>
+      <div class="field-input">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 22V8a2 2 0 012-2h10a2 2 0 012 2v14M3 22h14M13 4V2M6 22V10h8v12M10 22v-4h2v4"/></svg>
+        <span>Petrol</span>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="field">
+      <label>Radius</label>
+      <div class="field-input">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>10 km</span>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <button class="btn-primary" style="height:46px;">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      Find Stations
+    </button>
+  </div>
+</section>
+
+<!-- ─── FEATURES STRIP ─────────────────────────────────────── -->
+<div class="features-strip reveal">
+  <div class="feature-item">
+    <div class="feature-icon">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+    </div>
+    <div>
+      <h4>Find Nearby Stations</h4>
+      <p>Locate fuel stations near you in seconds with accurate GPS tracking.</p>
+    </div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    </div>
+    <div>
+      <h4>Check Availability</h4>
+      <p>See real-time fuel availability before you leave — no more wasted trips.</p>
+    </div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    </div>
+    <div>
+      <h4>Compare Prices</h4>
+      <p>Compare fuel prices across stations and always choose the best deal.</p>
+    </div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+    </div>
+    <div>
+      <h4>Safe & Reliable</h4>
+      <p>Trusted, verified stations with secure bookings — every time.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── STATIONS ───────────────────────────────────────────── -->
+<section id="stations">
+  <div class="section-header-row reveal">
+    <div>
+      <div class="section-tag">Nearby Stations</div>
+      <h2 class="section-title">Stations Close to You</h2>
+      <p class="section-subtitle">Showing results near Nairobi, Kenya — sorted by distance</p>
+    </div>
+    <a href="#" class="view-all-link">
+      View all
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="stations-grid">
+    <!-- Card 1 -->
+    <div class="station-card reveal">
+      <div class="card-distance">2.4 km</div>
+      <div class="card-top">
+        <div class="station-logo" style="background:#E8380D;">
+          <span style="color:#fff;font-size:1.1rem;font-weight:900;">TE</span>
+        </div>
+        <div class="card-info">
+          <h3>TotalEnergies</h3>
+          <p>Lang'ata Road, Nairobi</p>
+          <div class="status-badge badge-available"><span class="dot"></span>Available</div>
+        </div>
+      </div>
+      <div class="card-price">
+        <span>KES 181.20</span>
+        <span>/L Petrol</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-sm">View Details</button>
+        <button class="btn-sm primary">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="station-card reveal">
+      <div class="card-distance">3.1 km</div>
+      <div class="card-top">
+        <div class="station-logo" style="background:#1B5E20;">
+          <span style="color:#fff;font-size:.8rem;font-weight:900;">RUBIS</span>
+        </div>
+        <div class="card-info">
+          <h3>Rubis Energy</h3>
+          <p>Ngong Road, Nairobi</p>
+          <div class="status-badge badge-available"><span class="dot"></span>Available</div>
+        </div>
+      </div>
+      <div class="card-price">
+        <span>KES 180.50</span>
+        <span>/L Petrol</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-sm">View Details</button>
+        <button class="btn-sm primary">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="station-card reveal">
+      <div class="card-distance">4.1 km</div>
+      <div class="card-top">
+        <div class="station-logo" style="background:#FFCF01;">
+          <span style="color:#E8380D;font-size:1.2rem;font-weight:900;">🐚</span>
+        </div>
+        <div class="card-info">
+          <h3>Shell</h3>
+          <p>Mombasa Road, Nairobi</p>
+          <div class="status-badge badge-low"><span class="dot"></span>Low Stock</div>
+        </div>
+      </div>
+      <div class="card-price">
+        <span>KES 182.30</span>
+        <span>/L Petrol</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-sm">View Details</button>
+        <button class="btn-sm primary">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="station-card reveal">
+      <div class="card-distance">5.7 km</div>
+      <div class="card-top">
+        <div class="station-logo" style="background:#003DA5;">
+          <span style="color:#fff;font-size:.8rem;font-weight:900;">OiLibya</span>
+        </div>
+        <div class="card-info">
+          <h3>OiLibya</h3>
+          <p>Thika Road, Nairobi</p>
+          <div class="status-badge badge-available"><span class="dot"></span>Available</div>
+        </div>
+      </div>
+      <div class="card-price">
+        <span>KES 179.80</span>
+        <span>/L Petrol</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-sm">View Details</button>
+        <button class="btn-sm primary">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="station-card reveal">
+      <div class="card-distance">6.3 km</div>
+      <div class="card-top">
+        <div class="station-logo" style="background:#E8380D;">
+          <span style="color:#fff;font-size:.75rem;font-weight:900;">KENOL</span>
+        </div>
+        <div class="card-info">
+          <h3>Kenol Kobil</h3>
+          <p>Waiyaki Way, Nairobi</p>
+          <div class="status-badge badge-available"><span class="dot"></span>Available</div>
+        </div>
+      </div>
+      <div class="card-price">
+        <span>KES 180.90</span>
+        <span>/L Petrol</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-sm">View Details</button>
+        <button class="btn-sm primary">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="station-card reveal">
+      <div class="card-distance">8.2 km</div>
+      <div class="card-top">
+        <div class="station-logo" style="background:#0057A8;">
+          <span style="color:#fff;font-size:.8rem;font-weight:900;">GULF</span>
+        </div>
+        <div class="card-info">
+          <h3>Gulf Energy</h3>
+          <p>Jogoo Road, Nairobi</p>
+          <div class="status-badge badge-closed"><span class="dot"></span>Closed</div>
+        </div>
+      </div>
+      <div class="card-price">
+        <span>KES 181.60</span>
+        <span>/L Petrol</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-sm">View Details</button>
+        <button class="btn-sm" style="opacity:.5;cursor:not-allowed;">Closed</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ───────────────────────────────────────── -->
+<section id="how-it-works">
+  <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto;">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">Fuel Up in 4 Simple Steps</h2>
+    <p class="section-subtitle" style="margin:12px auto 0;">From search to tank — JAZA PREMIUM makes fueling effortless for drivers across Kenya.</p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-connector"></div>
+      <h3>Enter Your Location</h3>
+      <p>Allow GPS or type your current location to find fuel stations nearby in real time.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-connector"></div>
+      <h3>Browse & Compare</h3>
+      <p>View available stations, check live stock status, and compare fuel prices instantly.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-connector"></div>
+      <h3>Book Your Fuel</h3>
+      <p>Reserve your fuel slot at your preferred station in seconds — no waiting in line.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <h3>Drive & Fill Up</h3>
+      <p>Head to the station, show your booking reference, and fill up without any hassle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ──────────────────────────────────────────────── -->
+<div class="stats-band reveal">
+  <div>
+    <div class="stat-num">1,200+</div>
+    <div class="stat-label">Stations Nationwide</div>
+  </div>
+  <div>
+    <div class="stat-num">48 Counties</div>
+    <div class="stat-label">Full Kenya Coverage</div>
+  </div>
+  <div>
+    <div class="stat-num">95,000+</div>
+    <div class="stat-label">Happy Drivers</div>
+  </div>
+  <div>
+    <div class="stat-num">Real-Time</div>
+    <div class="stat-label">Price & Stock Updates</div>
+  </div>
+</div>
+
+<!-- ─── APP DOWNLOAD ───────────────────────────────────────── -->
+<div class="app-section" id="app">
+  <div class="app-text reveal">
+    <div class="section-tag">Mobile App</div>
+    <h2 class="section-title">Fuel on the Go — Download the App</h2>
+    <div class="app-features">
+      <div class="app-feature">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+        <span>GPS-powered station finder — accurate to metres</span>
+      </div>
+      <div class="app-feature">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <span>Push notifications for price drops & restocks</span>
+      </div>
+      <div class="app-feature">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        <span>Booking history & digital receipts</span>
+      </div>
+    </div>
+    <div class="app-ctas">
+      <a href="#" class="store-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <div class="store-info"><small>Download on the</small><strong>App Store</strong></div>
+      </a>
+      <a href="#" class="store-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.65.19.97.05l12.69-7.31-2.88-2.89-10.78 10.15zm-1.9-20.8A1.88 1.88 0 001 4.13v15.74c0 .54.2 1.04.56 1.42l.08.08 8.81-8.81v-.21L1.28 3.04zM21.15 10.1l-2.96-1.71-3.22 3.22 3.22 3.22 2.98-1.72c.85-.49.85-1.29-.02-1.78zM4.15.22L16.84 7.53l-2.88 2.88L3.18.26C3.5.12 3.85.05 4.15.22z"/></svg>
+        <div class="store-info"><small>Get it on</small><strong>Google Play</strong></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Phone mockup -->
+  <div class="phone-mockup reveal">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <div class="phone-header">
+            <span>JAZA PREMIUM</span>
+            <span style="font-size:.65rem;">🔔</span>
+          </div>
+          <div class="phone-greeting">Hello, John 👋<br>Find Fuel Fast.</div>
+          <div class="phone-field">
+            <small>Your Location</small>
+            <span>📍 Nairobi, Kenya</span>
+          </div>
+          <div class="phone-field">
+            <small>Fuel Type</small>
+            <span>⛽ Petrol ▾</span>
+          </div>
+          <div class="phone-btn">Find Stations</div>
+          <div style="font-size:.68rem;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;">
+            <span>Nearby Stations</span>
+            <span style="color:var(--orange);">View all ›</span>
+          </div>
+          <div class="phone-station-item">
+            <div class="phone-station-logo" style="background:#E8380D;color:#fff;">TE</div>
+            <div class="phone-station-info">
+              <strong>TotalEnergies</strong>
+              <small>Lang'ata Road · <span style="color:var(--green-bright);">● Available</span></small>
+              <small style="color:var(--orange);font-weight:700;">KES 181.20/L</small>
+            </div>
+            <div class="phone-station-dist">2.4 km</div>
+          </div>
+          <div class="phone-station-item">
+            <div class="phone-station-logo" style="background:#1B5E20;color:#fff;font-size:.55rem;">RUBIS</div>
+            <div class="phone-station-info">
+              <strong>Rubis Energy</strong>
+              <small>Ngong Road · <span style="color:var(--green-bright);">● Available</span></small>
+              <small style="color:var(--orange);font-weight:700;">KES 180.50/L</small>
+            </div>
+            <div class="phone-station-dist">3.1 km</div>
+          </div>
+          <div class="phone-station-item">
+            <div class="phone-station-logo" style="background:#FFCF01;">🐚</div>
+            <div class="phone-station-info">
+              <strong>Shell</strong>
+              <small>Mombasa Rd · <span style="color:#FB923C;">● Low Stock</span></small>
+              <small style="color:var(--orange);font-weight:700;">KES 182.30/L</small>
+            </div>
+            <div class="phone-station-dist">4.7 km</div>
+          </div>
+        </div>
+        <!-- Bottom Nav -->
+        <div style="display:flex;justify-content:space-around;padding:10px 16px 14px;border-top:1px solid var(--border);background:#141414;">
+          <div style="text-align:center;">
+            <div style="font-size:16px;">🏠</div>
+            <div style="font-size:.5rem;color:var(--orange);font-weight:700;">Home</div>
+          </div>
+          <div style="text-align:center;opacity:.5;">
+            <div style="font-size:16px;">📋</div>
+            <div style="font-size:.5rem;color:var(--gray);">Bookings</div>
+          </div>
+          <div style="text-align:center;opacity:.5;">
+            <div style="font-size:16px;">❤️</div>
+            <div style="font-size:.5rem;color:var(--gray);">Favourites</div>
+          </div>
+          <div style="text-align:center;opacity:.5;">
+            <div style="font-size:16px;">👤</div>
+            <div style="font-size:.5rem;color:var(--gray);">Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────── -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none;">
+        <div class="logo-icon">⛽</div>
+        <div class="brand">
+          <span>JAZA</span>
+          <span>PREMIUM</span>
+        </div>
+      </a>
+      <p>Kenya's most reliable fuel-finding platform. Connecting drivers with verified fuel stations — fast, smart, and always available.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#">Find Fuel</a></li>
+        <li><a href="#">Price Tracker</a></li>
+        <li><a href="#">Bookings</a></li>
+        <li><a href="#">Mobile App</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For Stations</h4>
+      <ul>
+        <li><a href="#">List Your Station</a></li>
+        <li><a href="#">Station Dashboard</a></li>
+        <li><a href="#">Pricing Plans</a></li>
+        <li><a href="#">Partner Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 JAZA PREMIUM. All rights reserved. Made with ❤️ for Kenya.</p>
+    <div class="footer-socials">
+      <a href="#" class="social-link" aria-label="Twitter">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+      </a>
+      <a href="#" class="social-link" aria-label="Facebook">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a href="#" class="social-link" aria-label="Instagram">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Sticky nav shadow
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 40 ? '0 4px 32px rgba(0,0,0,.6)' : 'none';
+  });
+</script>
+</body>
+</html>
